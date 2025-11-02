@@ -1,9 +1,3 @@
-variable "vpc_name" {
-  description = "Name of the VPC"
-  type        = string
-  default     = "main-vpc"
-}
-
 variable "aws_region" {
   description = "AWS region for deployment"
   type        = string
@@ -50,4 +44,9 @@ variable "subnet_tags" {
   description = "Additional tags for subnets"
   type        = map(string)
   default     = {}
+}
+
+variable "vpc_name" {
+  description = "Name of the VPC"
+  type        = string
 }

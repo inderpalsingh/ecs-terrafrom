@@ -35,16 +35,25 @@ variable "environment" {
   default     = "preprod"
 }
 
-
-variable "vpc_id" {}
-
-
-variable "alb_security_group_id" {
-  description = "Security group ID for the Application Load Balancer"
-  type        = string
-}
-
 variable "ecs_instance_security_group_id" {
   description = "Security group ID for ECS instances"
   type        = string
+}
+
+
+variable "alb_security_group_id" {
+  description = "Security group ID for ALB"
+  type        = string
+}
+
+variable "vpc_id" {
+  description = "VPC ID"
+  type        = string
+}
+
+
+
+variable "public_subnet_ids" {
+  description = "List of public subnet IDs"
+  type        = list(string)
 }

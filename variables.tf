@@ -20,6 +20,12 @@ variable "service_name" {
 #   type        = string
 # }
 
+
+variable "environment" {
+  description = "The environment name (e.g., dev, staging, prod)"
+  type        = string
+  default     = "preprod" # or whatever default you want
+}
 variable "subnet_ids" {
   description = "List of subnets for ALB and ECS instances"
   type        = list(string)

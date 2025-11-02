@@ -44,7 +44,7 @@ resource "aws_instance" "ecs_instance" {
   ami                         = var.instance_ami
   instance_type               = var.instance_type
   key_name                    = var.key_name
-  subnet_id                   = module.vpc.public_subnet_ids
+  subnet_id                   = var.public_subnet_ids[0]
   associate_public_ip_address = true
 
   # THE SECURITY GROUP

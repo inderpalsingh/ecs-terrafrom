@@ -1,11 +1,12 @@
 # Target Group + ALB + Listener + Listener Rule (path-based)
 
 
+
 resource "aws_lb_target_group" "gateway_tg" {
   name        = var.gateway_target_group_name
   port        = var.target_group_port
   protocol    = var.target_group_protocol
-  vpc_id      = aws_vpc.main.id
+  vpc_id      = var.vpc_id
   target_type = var.target_group_target_type
 
   health_check {
