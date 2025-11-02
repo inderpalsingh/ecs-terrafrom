@@ -1,5 +1,21 @@
 # Root module - wires together VPC (existing), ALB/TargetGroup module and ECS module
+# Create a new key pair
+resource "tls_private_key" "ecs_key" {
+  algorithm = "RSA"
+  rsa_bits  = 4096
+}
 
+resource "aws_key_pair" "ecs_preprod" {
+  key_name   = "ecs-pre-prod"
+  public_key = tls_private_key.ecs_key.public_key_openssh
+}
+
+# Save the private key to a file (optional)
+resource "local_file" "private_key" {
+  content         = tls_private_key.ecs_key.private_key_pem
+  filename        = "ecs-pre-prod.pem"
+  file_permission = "0400"
+}
 resource "aws_ecs_cluster" "cluster" {
   name = var.cluster_name
 }
@@ -121,7 +137,7 @@ module "ecs_services" {
   desired_count                  = var.desired_count
   task_container_port            = var.target_group_port
   target_group_arn               = module.target_group.gateway_tg_arn
-  key_name                       = var.key_name
+  key_name                       = aws_key_pair.ecs_preprod.key_name
   instance_ami                   = var.instance_ami
   instance_type                  = var.instance_type
   alb_security_group_id          = aws_security_group.alb_sg.id

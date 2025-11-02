@@ -53,7 +53,7 @@ variable "key_name" {
 variable "instance_ami" {
   description = "AMI for ECS EC2 instances"
   type        = string
-  default     = "ami-01fc890789da0c85a"
+  default     = "ami-057dd22272ffb804d"
 }
 
 variable "instance_type" {

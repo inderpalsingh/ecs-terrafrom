@@ -6,7 +6,11 @@ variable "service_name" {}
 variable "desired_count" {}
 variable "task_container_port" {}
 variable "target_group_arn" {}
-variable "key_name" {}
+variable "key_name" {
+  description = "Key pair name for EC2 instances"
+  type        = string
+  default     = "" # Make it optional with empty default
+}
 variable "instance_ami" {}
 variable "instance_type" {}
 
